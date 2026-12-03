@@ -2677,6 +2677,24 @@ if(vv)vv.addEventListener("resize",fit2);
 addEventListener("resize",fit2);
 addEventListener("orientationchange",()=>setTimeout(fit2,300));
 })();
+/* ===== YAMA: bölüm çipi renkleri (kırmızı / yeşil / nötr) ===== */
+(function(){
+const s=document.createElement("style");
+s.textContent=`#gch .ok{color:var(--ac)}
+#gch .bad{color:var(--bad);border-color:var(--bad)}
+#gch .bad.on{background:var(--bads)}`;
+document.head.appendChild(s);
+
+const _r=rL;
+rL=function(){_r();const f=F[S.f];
+document.querySelectorAll("#gch button").forEach((b,i)=>{const g=f.g[i];if(!g)return;
+const ps=P(f).filter(p=>p.g===g[0]),
+bad=ps.some(p=>ev(p,gv(S.f,p))==="out"),
+done=ps.every(p=>gv(S.f,p)!=null);
+b.classList.toggle("bad",bad);
+b.classList.toggle("ok",done&&!bad)})};
+})();
+   
 R();
 
 
