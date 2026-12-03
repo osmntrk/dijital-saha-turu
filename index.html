@@ -2592,6 +2592,62 @@ if(e.key==="Escape"){document.getElementById("phc")?camStop():close()}},true);
 dbInit().then(dbAll).then(a=>{a.sort((x,y)=>x.ts<y.ts?1:-1).forEach(r=>(PH.c[r.key]||(PH.c[r.key]=[])).push(r));refresh()}).catch(()=>{});
 })();
 
+/* ===== YAMA: Tablet uyum (görünür alana oturt + numpad boyu) ===== */
+(function(){
+const m=document.querySelector('meta[name=viewport]');
+if(m)m.content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover";
+
+const s=document.createElement("style");
+s.textContent=`
+html,body{width:100%;max-width:100%}
+#sh,.ov{position:fixed;inset:auto;left:var(--vx,0px);top:var(--vy,0px);width:var(--vw,100%);height:var(--vh,100%);max-width:none}
+#sh{overflow:hidden}
+
+/* üst bar sığmazsa alt satıra insin */
+#hd{flex-wrap:wrap;gap:6px 12px}
+#hd>div:first-child{flex:1 1 220px}
+#hd .r{flex-wrap:wrap}
+.tb{min-width:0}.tb .gb{flex:none;white-space:nowrap}
+
+/* numpad: sabit makul boy, panel taşarsa kendi içinde kaydırılır */
+.shell{overflow-y:auto;overscroll-behavior:contain}
+.pw{flex:none}
+.pad{flex:none;height:clamp(220px,calc(var(--vh,100vh)*.36),330px);min-height:0;grid-auto-rows:1fr}
+.pad button{font-size:clamp(22px,3vh,28px)}
+.pad .nx,.pad .tx{font-size:17px}
+.spot{flex:none}
+
+/* görünür alan 1000px'den darsa (tablet dikey) dikey yerleşim */
+html.nar .stat{display:none}
+html.nar #mn,html.nar #mn.lh{flex-direction:column}
+html.nar #pL{flex:0 0 44%}
+html.nar #pC{width:auto;flex:1;min-height:0}
+html.nar .grp{grid-template-columns:84px 1fr}
+html.nar .r9m,html.nar .nrm{flex-direction:column}
+html.nar .r9t{flex:0 0 40%}
+html.nar .r9p{width:auto;flex:1;min-height:0}
+html.nar .nrl{width:auto;flex:0 0 30%}
+html.nar .rmc{flex:0 0 46%}
+html.nar .hg{grid-template-columns:1fr}
+`;
+document.head.appendChild(s);
+
+const vv=window.visualViewport,r=document.documentElement;
+function fit(){
+  const w=vv?vv.width:innerWidth,h=vv?vv.height:innerHeight,
+        x=vv?vv.offsetLeft:0,y=vv?vv.offsetTop:0;
+  r.style.setProperty("--vw",w+"px");
+  r.style.setProperty("--vh",h+"px");
+  r.style.setProperty("--vx",x+"px");
+  r.style.setProperty("--vy",y+"px");
+  r.classList.toggle("nar",w<1000);
+}
+fit();
+if(vv){vv.addEventListener("resize",fit);vv.addEventListener("scroll",fit)}
+addEventListener("resize",fit);
+addEventListener("orientationchange",()=>setTimeout(fit,250));
+})();
+
 R();
 
 
