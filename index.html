@@ -2694,7 +2694,14 @@ done=ps.every(p=>gv(S.f,p)!=null);
 b.classList.toggle("bad",bad);
 b.classList.toggle("ok",done&&!bad)})};
 })();
+
    
+(function(){
+const s=document.createElement("style");
+s.textContent=`#q{flex:0 0 clamp(120px,18vw,220px)}
+#tabs{flex:1 1 0;min-width:0}`;
+document.head.appendChild(s);
+})();
 R();
 
 
