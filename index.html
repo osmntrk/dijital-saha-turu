@@ -2647,7 +2647,36 @@ if(vv){vv.addEventListener("resize",fit);vv.addEventListener("scroll",fit)}
 addEventListener("resize",fit);
 addEventListener("orientationchange",()=>setTimeout(fit,250));
 })();
+/* ===== YAMA: dikey taşma düzeltmesi ===== */
+(function(){
+const s=document.createElement("style");
+s.textContent=`
+#sh{grid-template-columns:minmax(0,1fr)}
+#sh>*,#mn,#pL,#pC,.pane,.shell,.spot,.tb,#tabs,#slots,#gch,
+.r9m,.r9t,.r9p,.nrm,.nrc,.nrl,.rmc{min-width:0;max-width:100%}
+.slots{grid-template-columns:repeat(12,minmax(0,1fr))}
+.slots button{min-width:0;padding-left:0;padding-right:0}
+html.nar .grp{grid-template-columns:84px minmax(0,1fr)}
+html.nar #pC{width:100%}
+html.nar .r9p{width:100%}
+html.nar .nrl{width:100%}
+.tb{flex-wrap:wrap}
+#q{flex:1 1 140px}
+`;
+document.head.appendChild(s);
 
+/* görünür genişlik: en küçük değeri kullan */
+const r=document.documentElement,vv=window.visualViewport;
+function fit2(){
+  const w=Math.min(vv?vv.width:1e5,innerWidth,r.clientWidth||1e5);
+  r.style.setProperty("--vw",w+"px");
+  r.classList.toggle("nar",w<1000);
+}
+fit2();
+if(vv)vv.addEventListener("resize",fit2);
+addEventListener("resize",fit2);
+addEventListener("orientationchange",()=>setTimeout(fit2,300));
+})();
 R();
 
 
